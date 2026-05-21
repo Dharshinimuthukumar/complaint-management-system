@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveFlow | Modern Online Complaint Management System</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="ResolveFlow is a state-of-the-art modern Online Complaint Management System designed for modern SaaS enterprises. Raise tickets, track resolution progress, and analyze visual complaints feeds.">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-wrapper">
+                    <div class="logo-icon">
+                        <i data-lucide="shield-alert"></i>
+                    </div>
+                    <span class="logo-text">Resolve<span>Flow</span></span>
+                </div>
+                <button class="btn-close-sidebar" id="closeSidebarBtn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li>
+                        <a href="#" class="nav-item active" data-tab="dashboard">
+                            <i data-lucide="layout-dashboard"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-tab="complaints">
+                            <i data-lucide="clipboard-list"></i>
+                            <span>Complaints</span>
+                            <span class="badge badge-indigo" id="sidebar-complaint-count">0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-tab="submit">
+                            <i data-lucide="plus-circle"></i>
+                            <span>File Complaint</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-tab="settings">
+                            <i data-lucide="settings"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" alt="User Avatar" class="avatar">
+                    <div class="user-info">
+                        <span class="user-name">Sarah Jenkins</span>
+                        <span class="user-role">System Admin</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <button class="btn-menu" id="menuToggleBtn">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" placeholder="Search complaints, users, keywords..." id="globalSearchInput">
+                    </div>
+                </div>
+
+                <div class="navbar-right">
+                    <!-- Theme Toggle -->
+                    <button class="btn-icon theme-toggle" id="themeToggleBtn" aria-label="Toggle Theme">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                    </button>
+                    
+                    <!-- Notifications -->
+                    <div class="dropdown-wrapper">
+                        <button class="btn-icon" id="notificationDropdownBtn" aria-label="Notifications">
+                            <i data-lucide="bell"></i>
+                            <span class="notification-badge" id="notificationBadge">3</span>
+                        </button>
+                        <div class="dropdown-menu notification-menu" id="notificationMenu">
+                            <div class="dropdown-header">
+                                <h3>Notifications</h3>
+                                <button class="btn-text" id="markAllReadBtn">Mark all read</button>
+                            </div>
+                            <div class="notification-list" id="notificationList">
+                                <!-- Dynamic notifications go here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <!-- User Account Dropdown -->
+                    <div class="dropdown-wrapper">
+                        <button class="user-dropdown-btn" id="userDropdownBtn">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" alt="Sarah Jenkins" class="avatar-small">
+                            <span class="profile-name">Sarah</span>
+                            <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu profile-menu" id="profileMenu">
+                            <a href="#" class="profile-menu-item" data-tab="settings">
+                                <i data-lucide="user"></i> My Profile
+                            </a>
+                            <a href="#" class="profile-menu-item" data-tab="settings">
+                                <i data-lucide="sliders"></i> Preferences
+                            </a>
+                            <hr>
+                            <a href="#" class="profile-menu-item text-danger" id="logoutBtn">
+                                <i data-lucide="log-out"></i> Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- PANEL: DASHBOARD -->
+                <section class="panel active" id="panel-dashboard">
+                    <div class="panel-header">
+                        <div>
+                            <h1 class="panel-title">Dashboard Overview</h1>
+                            <p class="panel-subtitle">Monitor operational health, ticket updates, and response rates.</p>
+                        </div>
+                        <div class="panel-actions">
+                            <button class="btn btn-primary" id="dashboardNewComplaintBtn">
+                                <i data-lucide="plus"></i> File New Ticket
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards Grid -->
+                    <div class="stats-grid">
+                        <div class="stats-card card-total">
+                            <div class="stats-card-glow"></div>
+                            <div class="stats-card-content">
+                                <div class="stats-header">
+                                    <span class="stats-title">Total Filed</span>
+                                    <div class="stats-icon icon-bg-blue">
+                                        <i data-lucide="layers"></i>
+                                    </div>
+                                </div>
+                                <div class="stats-value" id="stat-total">0</div>
+                                <div class="stats-footer">
+                                    <span class="trend trend-up">
+                                        <i data-lucide="trending-up"></i> +12%
+                                    </span>
+                                    <span class="trend-label">since last week</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-card card-pending">
+                            <div class="stats-card-glow"></div>
+                            <div class="stats-card-content">
+                                <div class="stats-header">
+                                    <span class="stats-title">Pending Review</span>
+                                    <div class="stats-icon icon-bg-amber">
+                                        <i data-lucide="clock"></i>
+                                    </div>
+                                </div>
+                                <div class="stats-value" id="stat-pending">0</div>
+                                <div class="stats-footer">
+                                    <span class="trend trend-down">
+                                        <i data-lucide="trending-down"></i> -4%
+                                    </span>
+                                    <span class="trend-label">outstanding backlog</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-card card-progress">
+                            <div class="stats-card-glow"></div>
+                            <div class="stats-card-content">
+                                <div class="stats-header">
+                                    <span class="stats-title">In Progress</span>
+                                    <div class="stats-icon icon-bg-indigo">
+                                        <i data-lucide="loader"></i>
+                                    </div>
+                                </div>
+                                <div class="stats-value" id="stat-progress">0</div>
+                                <div class="stats-footer">
+                                    <span class="trend trend-neutral">
+                                        <i data-lucide="minus"></i> Steady
+                                    </span>
+                                    <span class="trend-label">active developer assignments</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-card card-resolved">
+                            <div class="stats-card-glow"></div>
+                            <div class="stats-card-content">
+                                <div class="stats-header">
+                                    <span class="stats-title">Resolved Tickets</span>
+                                    <div class="stats-icon icon-bg-emerald">
+                                        <i data-lucide="check-circle-2"></i>
+                                    </div>
+                                </div>
+                                <div class="stats-value" id="stat-resolved">0</div>
+                                <div class="stats-footer">
+                                    <span class="trend trend-up">
+                                        <i data-lucide="trending-up"></i> +96.4%
+                                    </span>
+                                    <span class="trend-label">satisfaction rate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid Charts & Recent -->
+                    <div class="dashboard-grid-layout">
+                        <!-- Chart Card -->
+                        <div class="dashboard-card visual-chart-card">
+                            <div class="dashboard-card-header">
+                                <h3 class="card-title">Complaints Volume Trend</h3>
+                                <div class="card-dropdown">
+                                    <select class="form-select-sm" id="chartPeriodSelect">
+                                        <option value="weekly">This Week</option>
+                                        <option value="monthly">Monthly Peak</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="dashboard-card-body">
+                                <div class="chart-container" id="svgChartWrapper">
+                                    <!-- Dynamic SVG Graph will render here in script.js -->
+                                </div>
+                                <div class="chart-legends">
+                                    <div class="legend-item">
+                                        <span class="legend-dot color-indigo"></span>
+                                        <span>Total Submitted</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-dot color-emerald"></span>
+                                        <span>Resolved Cases</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Activity timeline -->
+                        <div class="dashboard-card recent-activity-card">
+                            <div class="dashboard-card-header">
+                                <h3 class="card-title">Real-Time Action Log</h3>
+                                <button class="btn-icon-sm" id="refreshActivityBtn" aria-label="Refresh Timeline">
+                                    <i data-lucide="rotate-cw"></i>
+                                </button>
+                            </div>
+                            <div class="dashboard-card-body">
+                                <div class="activity-timeline" id="activityTimelineList">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PANEL: COMPLAINTS LIST -->
+                <section class="panel" id="panel-complaints">
+                    <div class="panel-header">
+                        <div>
+                            <h1 class="panel-title">Manage Complaints</h1>
+                            <p class="panel-subtitle">Sort, inspect, track, and update complaint tickets within our master database.</p>
+                        </div>
+                        <div class="panel-actions table-actions-wrap">
+                            <button class="btn btn-secondary" id="btnExportData">
+                                <i data-lucide="download"></i> Export CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Control bar -->
+                    <div class="filter-bar">
+                        <div class="filter-group-main">
+                            <div class="search-input-wrapper">
+                                <i data-lucide="search" class="search-icon"></i>
+                                <input type="text" placeholder="Search complaints by ID, title or user..." id="tableSearchInput">
+                            </div>
+                            
+                            <div class="filter-select-wrapper">
+                                <label for="categoryFilter">Category</label>
+                                <select id="categoryFilter" class="form-select">
+                                    <option value="all">All Categories</option>
+                                    <option value="Technical">Technical</option>
+                                    <option value="Billing">Billing</option>
+                                    <option value="Customer Service">Customer Service</option>
+                                    <option value="Product Defect">Product Defect</option>
+                                    <option value="Security">Security</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-select-wrapper">
+                                <label for="priorityFilter">Priority</label>
+                                <select id="priorityFilter" class="form-select">
+                                    <option value="all">All Priorities</option>
+                                    <option value="High">🔴 High</option>
+                                    <option value="Medium">🟡 Medium</option>
+                                    <option value="Low">🟢 Low</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-select-wrapper">
+                                <label for="statusFilter">Status</label>
+                                <select id="statusFilter" class="form-select">
+                                    <option value="all">All Statuses</option>
+                                    <option value="Pending">Pending Review</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Resolved">Resolved</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group-sort">
+                            <div class="filter-select-wrapper">
+                                <label for="sortBySelect">Sort By</label>
+                                <select id="sortBySelect" class="form-select">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="priority-desc">Priority: High to Low</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Complaints List Table Container -->
+                    <div class="table-container">
+                        <table class="data-table" id="complaintsTable">
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Title</th>
+                                    <th>User</th>
+                                    <th>Category</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complaintsTableBody">
+                                <!-- Filled Dynamically by script.js -->
+                            </tbody>
+                        </table>
+                        
+                        <!-- Empty State visual -->
+                        <div class="empty-state-visual hidden" id="tableEmptyState">
+                            <div class="empty-icon-wrap">
+                                <i data-lucide="folder-open"></i>
+                            </div>
+                            <h3>No complaints found</h3>
+                            <p>Try refining your search terms or filter selection parameters.</p>
+                            <button class="btn btn-secondary btn-sm" id="clearFiltersBtn">Reset Active Filters</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PANEL: SUBMIT COMPLAINT -->
+                <section class="panel" id="panel-submit">
+                    <div class="panel-header">
+                        <div>
+                            <h1 class="panel-title">File A New Complaint</h1>
+                            <p class="panel-subtitle">Provide details about your query. Our support agents will examine your request and resolve it.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-layout-grid">
+                        <div class="form-card">
+                            <form id="submitComplaintForm" class="styled-form" novalidate>
+                                <div class="form-row">
+                                    <div class="form-group col-12">
+                                        <label for="complaintTitle">Ticket Headline / Subject <span class="req">*</span></label>
+                                        <input type="text" id="complaintTitle" placeholder="e.g. Overcharged on monthly subscription invoice #230" required>
+                                        <span class="error-msg" id="err-title">Subject is required and should be descriptive.</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group col-6">
+                                        <label for="complaintCategory">Classification Category <span class="req">*</span></label>
+                                        <select id="complaintCategory" class="form-select" required>
+                                            <option value="" disabled selected>Select category...</option>
+                                            <option value="Technical">Technical Support</option>
+                                            <option value="Billing">Billing & Invoice disputes</option>
+                                            <option value="Customer Service">Customer Support Team</option>
+                                            <option value="Product Defect">Product Defect / Bugs</option>
+                                            <option value="Security">Security & Privacy concern</option>
+                                            <option value="Other">Other Issues</option>
+                                        </select>
+                                        <span class="error-msg" id="err-category">Please choose a category.</span>
+                                    </div>
+
+                                    <div class="form-group col-6">
+                                        <label for="complaintPriority">Urgency Priority <span class="req">*</span></label>
+                                        <div class="priority-radio-group">
+                                            <label class="priority-option option-low">
+                                                <input type="radio" name="complaintPriority" value="Low" checked>
+                                                <span class="option-indicator"></span>
+                                                <span class="option-lbl">Low Priority</span>
+                                            </label>
+                                            <label class="priority-option option-med">
+                                                <input type="radio" name="complaintPriority" value="Medium">
+                                                <span class="option-indicator"></span>
+                                                <span class="option-lbl">Medium</span>
+                                            </label>
+                                            <label class="priority-option option-high">
+                                                <input type="radio" name="complaintPriority" value="High">
+                                                <span class="option-indicator"></span>
+                                                <span class="option-lbl">Critical High</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group col-12">
+                                        <label for="complaintDescription">Elaborated Problem Description <span class="req">*</span></label>
+                                        <textarea id="complaintDescription" rows="6" placeholder="Provide step-by-step actions that caused the issue, expected results, and impact..." required></textarea>
+                                        <span class="error-msg" id="err-description">Detailed description is mandatory (minimum 20 characters).</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group col-6">
+                                        <label for="userName">Full Registered Name <span class="req">*</span></label>
+                                        <input type="text" id="userName" placeholder="e.g. Liam Henderson" required>
+                                        <span class="error-msg" id="err-name">Full name is required.</span>
+                                    </div>
+                                    <div class="form-group col-6">
+                                        <label for="userEmail">Contact Email Address <span class="req">*</span></label>
+                                        <input type="email" id="userEmail" placeholder="e.g. liam.h@company.com" required>
+                                        <span class="error-msg" id="err-email">A valid email address is required.</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Attachment Support Document (Optional)</label>
+                                    <div class="file-drop-zone" id="dropZone">
+                                        <input type="file" id="fileAttachment" class="file-input" accept="image/*,.pdf,.doc,.docx">
+                                        <div class="drop-zone-content">
+                                            <i data-lucide="cloud-upload" class="upload-icon"></i>
+                                            <p class="drop-text">Drag & drop files here or <span class="browse-link">browse</span></p>
+                                            <p class="drop-specs">PDF, JPG, PNG or DOCX up to 10MB</p>
+                                        </div>
+                                        <div class="selected-file-indicator hidden" id="selectedFileIndicator">
+                                            <i data-lucide="file-text"></i>
+                                            <span class="selected-file-name" id="fileNamePlaceholder">Attached_document.pdf</span>
+                                            <button type="button" class="btn-remove-file" id="btnRemoveAttachment">
+                                                <i data-lucide="trash-2"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" id="btnResetForm">Cancel Draft</button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i data-lucide="check"></i> Submit Complaint Ticket
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Side guidelines info card -->
+                        <div class="form-guide-card">
+                            <div class="guide-glow"></div>
+                            <h3>Filing Guidelines</h3>
+                            <p>To expedite the resolution of your operational issues, please adhere to these guidelines:</p>
+                            
+                            <ul class="guide-steps">
+                                <li>
+                                    <div class="guide-step-icon"><i data-lucide="shield-check"></i></div>
+                                    <div class="guide-step-text">
+                                        <strong>Select Accurate Urgency</strong>
+                                        Only flag critical high urgency for downtime bugs or financial errors.
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="guide-step-icon"><i data-lucide="image"></i></div>
+                                    <div class="guide-step-text">
+                                        <strong>Provide Screenshots</strong>
+                                        Attach relevant interface screenshots or files to clarify visual bugs.
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="guide-step-icon"><i data-lucide="help-circle"></i></div>
+                                    <div class="guide-step-text">
+                                        <strong>Double Check Contact Details</strong>
+                                        Our engineers will communicate with you directly using the email provided above.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PANEL: SETTINGS -->
+                <section class="panel" id="panel-settings">
+                    <div class="panel-header">
+                        <div>
+                            <h1 class="panel-title">System Settings & Data Control</h1>
+                            <p class="panel-subtitle">Manage system preferences, database configurations, and demo simulation overrides.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- Profile Card -->
+                        <div class="settings-card">
+                            <h3 class="settings-card-title"><i data-lucide="user"></i> Admin Profile Detail</h3>
+                            <div class="settings-card-body">
+                                <div class="profile-setup-wrap">
+                                    <div class="profile-pic-container">
+                                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" alt="Avatar Edit" id="profileImagePreview">
+                                        <button class="btn-change-pic" aria-label="Change photo"><i data-lucide="camera"></i></button>
+                                    </div>
+                                    <div class="profile-fields">
+                                        <div class="form-group">
+                                            <label>Full Admin Display Name</label>
+                                            <input type="text" class="form-control" value="Sarah Jenkins" id="adminDisplayNameInput">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Administrator Email</label>
+                                            <input type="email" class="form-control" value="sarah.j@resolveflow.io" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="btnSaveAdminProfile">Save Display Name</button>
+                            </div>
+                        </div>
+
+                        <!-- System Overrides -->
+                        <div class="settings-card">
+                            <h3 class="settings-card-title"><i data-lucide="database"></i> Simulation State Control</h3>
+                            <div class="settings-card-body">
+                                <p class="settings-desc">Since this is a simulated sandbox SaaS environment, you can reset the entire complaint database back to its pristine starter state or clear all logs.</p>
+                                
+                                <div class="action-buttons-wrap">
+                                    <button class="btn btn-secondary btn-sm" id="btnResetDatabase">
+                                        <i data-lucide="rotate-ccw"></i> Restore Demo Data
+                                    </button>
+                                    <button class="btn btn-danger btn-sm" id="btnWipeDatabase">
+                                        <i data-lucide="trash-2"></i> Wipe Entire Local Storage
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Theme preferences card -->
+                        <div class="settings-card">
+                            <h3 class="settings-card-title"><i data-lucide="sliders"></i> Accessibility Preferences</h3>
+                            <div class="settings-card-body">
+                                <div class="setting-toggle-row">
+                                    <div class="setting-toggle-info">
+                                        <strong>Real-Time Notifications</strong>
+                                        <p>Display floating toast alerts for actions.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="settingToastToggle" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+
+                                <hr class="settings-hr">
+
+                                <div class="setting-toggle-row">
+                                    <div class="setting-toggle-info">
+                                        <strong>Simulation Live Actions</strong>
+                                        <p>Generate simulated complaints periodically (every 90s).</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="settingAutoSimulationToggle">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: COMPLAINT DETAIL VIEWER -->
+    <div class="modal-backdrop" id="detailModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-header-meta">
+                    <span class="modal-badge badge-category" id="modalCategory">Technical</span>
+                    <span class="modal-ticket-id" id="modalTicketId">#RF-8921</span>
+                </div>
+                <button class="btn-close-modal" id="closeModalBtn" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle">System dashboard is failing to compile on Node v20 workspace</h2>
+                
+                <div class="modal-meta-row">
+                    <div class="meta-item">
+                        <span class="meta-label">Submitted by</span>
+                        <div class="meta-value-user">
+                            <span class="user-initials" id="modalUserInitials">LH</span>
+                            <div>
+                                <strong id="modalUserName">Liam Henderson</strong>
+                                <span id="modalUserEmail">liam@company.com</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Urgency Priority</span>
+                        <span class="badge" id="modalPriority">High</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Filing Date</span>
+                        <span class="meta-value" id="modalDate">May 19, 2026</span>
+                    </div>
+                </div>
+
+                <div class="modal-divider"></div>
+
+                <div class="modal-desc-box">
+                    <h4 class="desc-heading">Problem Description</h4>
+                    <p class="desc-text" id="modalDescription">
+                        Whenever we attempt to execute compile-production in the sandbox environment, the process crashes out with an Out-of-Memory heap overflow. We tried increasing the node limits but it had no effect.
+                    </p>
+                    
+                    <div class="attachment-preview-box hidden" id="modalAttachmentBox">
+                        <i data-lucide="paperclip"></i>
+                        <span class="attachment-name" id="modalAttachmentName">Attachment_Screenshot.png</span>
+                        <a href="#" class="attachment-btn" id="modalAttachmentDownloadBtn"><i data-lucide="download"></i> Download</a>
+                    </div>
+                </div>
+
+                <!-- Step-by-step progress tracking timeline -->
+                <div class="timeline-container">
+                    <h4 class="desc-heading">Resolution Progress Tracker</h4>
+                    <div class="visual-timeline" id="progressTimeline">
+                        <div class="timeline-step step-submitted active">
+                            <div class="step-icon"><i data-lucide="file-text"></i></div>
+                            <div class="step-info">
+                                <span class="step-label">Submitted</span>
+                                <span class="step-date" id="timelineDateSubmitted">May 19, 2026</span>
+                            </div>
+                        </div>
+                        <div class="timeline-bar"></div>
+                        <div class="timeline-step step-review">
+                            <div class="step-icon"><i data-lucide="eye"></i></div>
+                            <div class="step-info">
+                                <span class="step-label">Under Review</span>
+                                <span class="step-date" id="timelineDateReview">May 19, 2026</span>
+                            </div>
+                        </div>
+                        <div class="timeline-bar"></div>
+                        <div class="timeline-step step-inprogress">
+                            <div class="step-icon"><i data-lucide="wrench"></i></div>
+                            <div class="step-info">
+                                <span class="step-label">In Progress</span>
+                                <span class="step-date" id="timelineDateProgress">-</span>
+                            </div>
+                        </div>
+                        <div class="timeline-bar"></div>
+                        <div class="timeline-step step-resolved">
+                            <div class="step-icon"><i data-lucide="check-circle-2"></i></div>
+                            <div class="step-info">
+                                <span class="step-label">Resolved</span>
+                                <span class="step-date" id="timelineDateResolved">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-divider"></div>
+
+                <!-- Admin operations -->
+                <div class="admin-operations-box">
+                    <h4 class="admin-heading"><i data-lucide="shield-check"></i> Administrator Command Control</h4>
+                    <div class="admin-row">
+                        <div class="form-group mb-0">
+                            <label for="adminStatusSelect">Change Resolution Status</label>
+                            <select id="adminStatusSelect" class="form-select">
+                                <option value="Pending">Pending Review</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-0 flex-grow-1">
+                            <label for="adminNoteInput">Resolution Log Note / Comment</label>
+                            <input type="text" id="adminNoteInput" class="form-control" placeholder="Explain the current step or action details...">
+                        </div>
+                        <button class="btn btn-primary" id="btnSaveAdminStatus">
+                            Update Ticket
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating notifications feedback UI element -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
